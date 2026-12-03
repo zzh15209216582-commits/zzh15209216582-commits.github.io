@@ -1,0 +1,531 @@
+/* ============================================================
+   Mi Español —— 全局样式
+   风格：暖色西班牙风（奶油底 + 陶土红 + 赭橙），适合长时间阅读
+   适配：以 iPhone（375–430pt 宽）为主，同时保证桌面浏览器预览正常
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* 底色 */
+  --bg: #fbf4e9;
+  --bg-top: #fff9f0;
+  --surface: #ffffff;
+  --surface-warm: #fff8ed;
+
+  /* 文字 */
+  --ink: #34231a;
+  --ink-soft: #6e5748;
+  --ink-faint: #8f7763;
+  --ink-body: #4e3a2c;
+
+  /* 强调色 */
+  --accent: #c0392b;
+  --accent-warm: #e08a3c;
+
+  /* 线条 */
+  --line: #eddcc6;
+  --line-soft: #f3e6d4;
+
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(96, 62, 34, 0.05), 0 8px 20px -14px rgba(96, 62, 34, 0.35);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-serif: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+
+  color-scheme: light;
+}
+
+html {
+  /* 防止 iPhone 横屏时自动放大字号 */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 去掉 iOS 点击时那层灰色高亮 */
+  -webkit-tap-highlight-color: transparent;
+  /* 避免 iPhone 上整页橡皮筋回弹露出白边 */
+  overscroll-behavior-y: none;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ───────────── 整体容器 ───────────── */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg);
+}
+
+/* 桌面浏览器预览时，把内容收成一条"手机"的样子 */
+@media (min-width: 560px) {
+  body {
+    background: #f0e2cf;
+  }
+
+  .app {
+    box-shadow: 0 24px 60px -30px rgba(80, 50, 25, 0.45), 0 0 0 1px rgba(140, 110, 80, 0.1);
+  }
+}
+
+/* ───────────── 顶部标题栏 ───────────── */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) 18px 12px;
+  background: linear-gradient(180deg, rgba(255, 249, 240, 0.98), rgba(251, 244, 233, 0.93));
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* 一条陶土红 → 赭橙的细线，作为西班牙味道的视觉锚点 */
+.app-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-warm) 62%, #d9a441 100%);
+  opacity: 0.55;
+}
+
+.brand {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.brand-sub {
+  margin: 5px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+}
+
+.brand-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-bottom: 2px;
+  line-height: 1;
+}
+
+.brand-stat strong {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.brand-stat span {
+  margin-top: 4px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ───────────── 主体 ───────────── */
+
+.app-main {
+  flex: 1;
+  padding: 0 18px calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
+}
+
+.hint::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-warm);
+  flex: 0 0 auto;
+}
+
+.notice {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  background: #fdf2e3;
+  border: 1px solid #f0d9bb;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8a5a2b;
+}
+
+/* ───────────── 分组 ───────────── */
+
+.group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 26px 0 10px;
+}
+
+.group:first-of-type .group-head {
+  margin-top: 18px;
+}
+
+.group-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.group-sub {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a9927d;
+}
+
+.group-count {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ───────────── 单词卡 ───────────── */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card.is-open {
+  border-color: var(--line);
+  box-shadow: 0 1px 2px rgba(96, 62, 34, 0.06), 0 14px 30px -20px rgba(96, 62, 34, 0.55);
+}
+
+.card-row {
+  display: flex;
+  align-items: stretch;
+}
+
+.card-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-height: 62px;
+  padding: 13px 6px 13px 16px;
+  margin: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.16s ease;
+}
+
+.card-main:active {
+  background: rgba(224, 138, 60, 0.07);
+}
+
+.word {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  /* 长单词（如 necesitar）在小屏上自动换行而不是溢出 */
+  overflow-wrap: break-word;
+}
+
+.meaning {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.speaker {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  flex: 0 0 56px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.speaker-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fdf1e4;
+  color: var(--accent);
+  transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.speaker:active .speaker-icon {
+  transform: scale(0.9);
+}
+
+.speaker.is-playing .speaker-icon {
+  background: var(--accent);
+  color: #fff;
+  animation: pulse 1.15s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.34);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px rgba(192, 57, 43, 0);
+  }
+}
+
+/* ───────────── 展开区（高度从 0 平滑撑开） ───────────── */
+
+.card-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+.card-body-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.card.is-open .card-body {
+  grid-template-rows: 1fr;
+}
+
+/* 收起时屏蔽内部按钮的点击，避免误触 */
+.card:not(.is-open) .card-body {
+  pointer-events: none;
+}
+
+.card-detail {
+  padding: 12px 16px 16px;
+  border-top: 1px dashed var(--line);
+  opacity: 0;
+  transition: opacity 0.26s ease 0.04s;
+}
+
+.card.is-open .card-detail {
+  opacity: 1;
+}
+
+.pos-chip {
+  display: inline-block;
+  margin-bottom: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #fbf0e2;
+  color: #8a6a4f;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+.detail-block {
+  margin-top: 13px;
+}
+
+.detail-block:first-of-type {
+  margin-top: 0;
+}
+
+.detail-label {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+
+.detail-label-es {
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.detail-note {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.74;
+  color: var(--ink-body);
+}
+
+.example {
+  padding: 11px 13px;
+  background: var(--surface-warm);
+  border-left: 3px solid var(--accent-warm);
+  border-radius: 10px;
+}
+
+.example-es {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.example-zh {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-faint);
+}
+
+.replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  margin-top: 15px;
+  padding: 0 15px;
+  border: 1px solid rgba(192, 57, 43, 0.18);
+  border-radius: 19px;
+  background: rgba(192, 57, 43, 0.06);
+  color: var(--accent);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.replay:active {
+  transform: scale(0.97);
+}
+
+.replay.is-playing {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ───────────── 页脚 ───────────── */
+
+.app-footer {
+  padding: 10px 18px calc(26px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.8;
+  color: #a9927d;
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+.footer-es {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+/* ───────────── 兼容与无障碍 ───────────── */
+
+/* 老浏览器不支持 grid-template-rows 过渡时，退化成直接显示/隐藏 */
+@supports not (grid-template-rows: 0fr) {
+  .card-body {
+    display: block;
+  }
+
+  .card:not(.is-open) .card-body {
+    display: none;
+  }
+
+  .card-detail {
+    opacity: 1;
+  }
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent-warm);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
